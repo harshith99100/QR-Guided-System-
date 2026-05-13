@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReCover — QR-Guided Recovery System</title>
+  <meta name="description" content="A QR-based smart hygiene guidance system for people recovering from temporary injuries. Recovery tutorials, voice guidance, injury-specific instructions, and emergency support — one scan away." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231F3A2E'/%3E%3Cpath d='M30 30h15v15H30zm0 25h15v15H30zm25-25h15v15H55zM55 55h5v5h-5zm10 0h5v5h-5zm-10 10h5v5h-5zm10 10h5v5h-5z' fill='%23F5F0E6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ─────────────────────────  GRAIN OVERLAY  ───────────────────────── -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ─────────────────────────  NAVIGATION  ───────────────────────── -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="19" y="2" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="2" y="19" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="19" y="19" width="3" height="3" fill="currentColor"/>
+            <rect x="25" y="19" width="3" height="3" fill="currentColor"/>
+            <rect x="19" y="25" width="3" height="3" fill="currentColor"/>
+            <rect x="25" y="25" width="3" height="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">ReCover</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#problem">The Problem</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#scan">Scan Library</a></li>
+        <li><a href="#voice">Voice Guide</a></li>
+        <li><a href="#emergency" class="nav-emergency">Emergency</a></li>
+      </ul>
+      <a href="#scan" class="nav-cta">
+        <span>Try It Now</span>
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L8 3m5 5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ─────────────────────────  HERO  ───────────────────────── -->
+  <header id="top" class="hero">
+    <div class="hero-meta">
+      <span class="meta-dot"></span>
+      <span class="meta-text">Team Tech Savvies · Group 91 · Design Thinking 2025</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">A hygiene guidance system for temporary mobility</p>
+        <h1 class="hero-headline">
+          One <em>scan</em>.<br/>
+          A clear path back to<br/>
+          <span class="headline-accent">dignified recovery.</span>
+        </h1>
+        <p class="hero-sub">
+          ReCover is a QR-based smart hygiene guidance system designed for people recovering from temporary injuries — fractures, post-surgical patients, sports injuries, and the families who care for them. Place a QR code in the bathroom. Scan with any phone. Get injury-specific tutorials, voice guidance, and emergency help in seconds.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#scan" class="btn btn-primary">
+            <span>Scan a live demo</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L8 3m5 5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how" class="btn btn-ghost">See how it works</a>
+        </div>
+
+        <ul class="hero-stats">
+          <li>
+            <strong>23</strong>
+            <span>real interviews</span>
+          </li>
+          <li>
+            <strong>11</strong>
+            <span>themes identified</span>
+          </li>
+          <li>
+            <strong>6</strong>
+            <span>user segments served</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="visual-label">
+            <span class="visual-pill">LIVE</span>
+            <span>Bathroom QR Tag</span>
+          </div>
+          <div class="visual-qr" id="hero-qr"></div>
+          <div class="visual-info">
+            <p class="visual-title">Hip Fracture · Day 14</p>
+            <p class="visual-sub">Tap on a phone to open injury-specific guidance →</p>
+          </div>
+          <div class="visual-corners">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="floating-tag tag-1">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5v13M1.5 8h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Anti-slip routine</span>
+        </div>
+        <div class="floating-tag tag-2">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>4 min guided</span>
+        </div>
+        <div class="floating-tag tag-3">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span>SOS · One tap</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Hip Fracture</span><span>·</span>
+        <span>Knee Replacement</span><span>·</span>
+        <span>Wrist Cast</span><span>·</span>
+        <span>Shoulder Sling</span><span>·</span>
+        <span>Post-Abdominal Surgery</span><span>·</span>
+        <span>Rib Injury</span><span>·</span>
+        <span>Foot Cast</span><span>·</span>
+        <span>ACL Recovery</span><span>·</span>
+        <span>Hip Fracture</span><span>·</span>
+        <span>Knee Replacement</span><span>·</span>
+        <span>Wrist Cast</span><span>·</span>
+        <span>Shoulder Sling</span><span>·</span>
+        <span>Post-Abdominal Surgery</span><span>·</span>
+        <span>Rib Injury</span><span>·</span>
+        <span>Foot Cast</span><span>·</span>
+        <span>ACL Recovery</span><span>·</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─────────────────────────  THE PROBLEM  ───────────────────────── -->
+  <section id="problem" class="problem">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <p class="section-kicker">The problem</p>
+      <h2 class="section-title">
+        Hygiene is the silent crisis of <em>temporary</em> injury.
+      </h2>
+    </div>
+
+    <div class="problem-grid">
+      <article class="stat-card stat-lg">
+        <p class="stat-num">1.49<span>×</span></p>
+        <p class="stat-label">Greater infection risk in older adults with limited mobility</p>
+        <p class="stat-source">BMC Public Health · 2025</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-num">18.5<span>%</span></p>
+        <p class="stat-label">Pressure ulcer incidence in orthopaedic wards — the highest of any department</p>
+        <p class="stat-source">PMC Systematic Review</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-num">2.47<span>M</span></p>
+        <p class="stat-label">Global pressure ulcer cases in 2021 — up 116% since 1990</p>
+        <p class="stat-source">GBD Study · 2021</p>
+      </article>
+      <article class="stat-card stat-wide">
+        <p class="stat-num">3–10<span>%</span></p>
+        <p class="stat-label">Surgical site infection rate in hip hemiarthroplasty — directly linked to poor recovery hygiene</p>
+        <p class="stat-source">Clinical evidence · Peer reviewed</p>
+      </article>
+    </div>
+
+    <div class="quote-block">
+      <svg class="quote-mark" viewBox="0 0 60 50" fill="none">
+        <path d="M0 50V30C0 13 10 0 25 0v10c-8 0-15 8-15 18v2h15v20H0zm35 0V30C35 13 45 0 60 0v10c-8 0-15 8-15 18v2h15v20H35z" fill="currentColor"/>
+      </svg>
+      <blockquote>
+        Patients don't directly say <span>"I'm struggling to bathe"</span> because it feels embarrassing. It comes up in roundabout ways — skin irritation, wound smell, looking like they haven't washed. When I probe, hygiene difficulty is almost always the reason.
+      </blockquote>
+      <p class="quote-attr">
+        <span>Dr. Priya Menon</span> · Physiotherapist · Secunderabad
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  HOW IT WORKS  ───────────────────────── -->
+  <section id="how" class="how">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <p class="section-kicker">How it works</p>
+      <h2 class="section-title">A scan replaces a printed pamphlet nobody read.</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">
+          <span>01</span>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h3>A clinician prescribes a recovery profile.</h3>
+          <p>Hospitals and physiotherapists assign each patient an injury profile — hip fracture, wrist cast, post-abdominal surgery, etc. The profile is mapped to a unique QR code.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">
+          <span>02</span>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h3>The QR sticker goes on the bathroom wall.</h3>
+          <p>Waterproof, peel-and-stick. No drilling. No installation. Works in rented homes, Indian-style bathrooms, hostel washrooms, and shared accommodation alike — directly answering Round 2 findings.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">
+          <span>03</span>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h3>Patient scans — guidance begins.</h3>
+          <p>Any phone, any camera. The page opens instantly with injury-specific tutorials, hands-free voice guidance, safety tips, and a one-tap SOS — all designed for someone whose hands may be wet, soapy, or in a cast.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">
+          <span>04</span>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h3>Caregivers and family stay informed.</h3>
+          <p>Optional caregiver mode reduces burden on elderly spouses and busy family members — a key insight from Interview 17 (Balakrishnan, 78) and Interview 4 (Laxmi, caregiver).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  LIVE QR LIBRARY  ───────────────────────── -->
+  <section id="scan" class="scan">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <p class="section-kicker">Scan library</p>
+      <h2 class="section-title">
+        Six live QR codes. <em>Scan any of them</em> with your phone.
+      </h2>
+      <p class="section-desc">
+        Each code below is a real, working QR — point your phone camera at it and you'll be taken straight to the injury-specific guidance page. Or click the card to open it here.
+      </p>
+    </div>
+
+    <div class="qr-grid" id="qr-grid">
+      <!-- Cards injected by JS so QR codes encode the current URL -->
+    </div>
+
+    <p class="scan-note">
+      <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.2"/><path d="M8 11V7M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      QR codes encode the live URL of this page plus a hash route. Hosting this site anywhere — GitHub Pages, Netlify, Vercel — works out of the box. No backend required.
+    </p>
+  </section>
+
+  <!-- ─────────────────────────  VOICE GUIDANCE  ───────────────────────── -->
+  <section id="voice" class="voice">
+    <div class="voice-grid">
+      <div class="voice-text">
+        <span class="section-num">04</span>
+        <p class="section-kicker">Voice guidance</p>
+        <h2 class="section-title">Hands wet. Eyes closed. Soap everywhere. <em>The phone still speaks.</em></h2>
+        <p class="voice-desc">
+          Because patients are often mid-bath when they need guidance, ReCover reads instructions aloud using your browser's built-in speech engine — no internet required after the page loads, no app to install.
+        </p>
+
+        <div class="voice-player">
+          <button class="play-btn" id="voice-play" aria-label="Play voice guidance">
+            <svg class="play-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M7 5l13 7-13 7V5z" fill="currentColor"/>
+            </svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>
+            </svg>
+          </button>
+          <div class="player-meta">
+            <p class="player-title" id="voice-title">Hip Fracture · Safe Shower Routine</p>
+            <p class="player-sub" id="voice-sub">Tap play to hear a 30-second sample.</p>
+            <div class="player-bars">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-controls">
+          <label class="voice-select">
+            <span>Sample script</span>
+            <select id="voice-script">
+              <option value="hip">Hip fracture · safe shower</option>
+              <option value="wrist">Wrist cast · one-hand routine</option>
+              <option value="abdominal">Post-abdominal · wound care</option>
+              <option value="elderly">Elderly · slip prevention</option>
+            </select>
+          </label>
+          <label class="voice-select">
+            <span>Pace</span>
+            <select id="voice-rate">
+              <option value="0.85">Slow</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.15">Brisk</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="voice-visual">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-status">
+              <span>9:41</span>
+              <span class="phone-icons">
+                <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="9" width="2" height="3"/><rect x="3" y="6" width="2" height="6"/><rect x="6" y="3" width="2" height="9"/><rect x="9" y="0" width="2" height="12"/></svg>
+                <svg viewBox="0 0 14 10" fill="currentColor"><path d="M7 9l6-6c-3.5-3-8.5-3-12 0l6 6z"/></svg>
+              </span>
+            </div>
+            <div class="phone-header">
+              <div class="phone-back">←</div>
+              <p>Recovery Guide</p>
+            </div>
+            <div class="phone-content">
+              <p class="phone-eyebrow">Step 2 of 6</p>
+              <h4 class="phone-title">Transfer onto the shower chair.</h4>
+              <p class="phone-body">Place both hands on the grab bar. Slowly lower yourself using your non-operated leg. Keep your back straight.</p>
+              <div class="phone-tip">
+                <strong>⚠ Safety</strong>
+                <span>Do not bend the operated hip past 90°.</span>
+              </div>
+            </div>
+            <div class="phone-wave" id="phone-wave">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  EMERGENCY SUPPORT  ───────────────────────── -->
+  <section id="emergency" class="emergency">
+    <div class="emergency-bg" aria-hidden="true">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring pulse-ring-2"></div>
+      <div class="pulse-ring pulse-ring-3"></div>
+    </div>
+
+    <div class="section-head emergency-head">
+      <span class="section-num">05</span>
+      <p class="section-kicker">Emergency support</p>
+      <h2 class="section-title">If something goes wrong — <em>help is one tap away.</em></h2>
+    </div>
+
+    <div class="emergency-grid">
+      <a href="tel:108" class="emergency-card emergency-primary">
+        <div class="emergency-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="emergency-label">Ambulance (India)</p>
+        <p class="emergency-number">108</p>
+        <p class="emergency-desc">Free 24/7 medical emergency. Tap to dial directly.</p>
+      </a>
+
+      <a href="tel:102" class="emergency-card">
+        <div class="emergency-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <p class="emergency-label">Pregnancy & Child Helpline</p>
+        <p class="emergency-number">102</p>
+        <p class="emergency-desc">Free maternal & infant emergencies.</p>
+      </a>
+
+      <a href="tel:14416" class="emergency-card">
+        <div class="emergency-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="emergency-label">Mental Health (Tele MANAS)</p>
+        <p class="emergency-number">14416</p>
+        <p class="emergency-desc">Caregiver burnout, depression, anxiety.</p>
+      </a>
+
+      <a href="tel:14567" class="emergency-card">
+        <div class="emergency-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <p class="emergency-label">Elder-Line</p>
+        <p class="emergency-number">14567</p>
+        <p class="emergency-desc">Toll-free helpline for senior citizens.</p>
+      </a>
+    </div>
+
+    <div class="emergency-footer">
+      <p>If you are outside India, dial your local emergency services. ReCover is informational and is not a substitute for professional medical care.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  RESEARCH FOUNDATION  ───────────────────────── -->
+  <section id="research" class="research">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <p class="section-kicker">Research foundation</p>
+      <h2 class="section-title">Built on <em>23 interviews</em> — not assumptions.</h2>
+    </div>
+
+    <div class="research-grid">
+      <article class="theme-card">
+        <span class="theme-letter">A</span>
+        <h3>Loss of Independence</h3>
+        <p>"You feel like you can't even manage basic things on your own." — Dasari, 20</p>
+      </article>
+      <article class="theme-card">
+        <span class="theme-letter">B</span>
+        <h3>Fear of Slipping</h3>
+        <p>Bathrooms perceived as the highest-risk site of re-injury, especially Indian wet-floor layouts.</p>
+      </article>
+      <article class="theme-card">
+        <span class="theme-letter">C</span>
+        <h3>Specific Movements</h3>
+        <p>Bending, one-handed coordination, weight-bearing — each unlocks a different failure mode.</p>
+      </article>
+      <article class="theme-card">
+        <span class="theme-letter">D</span>
+        <h3>Wasted Time & Effort</h3>
+        <p>What used to take 10 minutes now takes 45 — across every interview, fatigue compounded frustration.</p>
+      </article>
+      <article class="theme-card">
+        <span class="theme-letter">E</span>
+        <h3>Caregiver Dependence</h3>
+        <p>"At 52, calling your wife every time you bathe is deeply uncomfortable." — Suresh, government employee</p>
+      </article>
+      <article class="theme-card">
+        <span class="theme-letter">F</span>
+        <h3>Avoidance of Hygiene</h3>
+        <p>Skipped showers became normalized — measurably worsening skin and surgical outcomes.</p>
+      </article>
+      <article class="theme-card">
+        <span class="theme-letter">G</span>
+        <h3>Emotional Impact</h3>
+        <p>Anxiety, embarrassment, and shame ran across age, gender, and injury type.</p>
+      </article>
+      <article class="theme-card highlight">
+        <span class="theme-letter">H</span>
+        <h3>Caregiver Burnout</h3>
+        <p>Elderly spouses with arthritis. Children helping with bandages. Caregivers are patients-in-waiting.</p>
+      </article>
+      <article class="theme-card highlight">
+        <span class="theme-letter">I</span>
+        <h3>Indian Bathroom Mismatch</h3>
+        <p>Most existing aids assume Western bathrooms. ReCover is designed for bucket baths and wet floors.</p>
+      </article>
+      <article class="theme-card highlight">
+        <span class="theme-letter">J</span>
+        <h3>Cast & Wound Hygiene</h3>
+        <p>Skin under and around casts is unreachable, smelly, and itchy — a niche but real sub-problem.</p>
+      </article>
+      <article class="theme-card highlight">
+        <span class="theme-letter">K</span>
+        <h3>Affordability Gap</h3>
+        <p>"₹3,500 for an imported one-hand hair tray" is not a solution for a delivery worker on medical leave.</p>
+      </article>
+      <article class="theme-card theme-summary">
+        <p class="summary-num">23</p>
+        <p class="summary-label">Interviews across patients, clinicians, caregivers, and informal workers in Hyderabad, hostels, and homes.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  TEAM  ───────────────────────── -->
+  <section id="team" class="team">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <p class="section-kicker">Team Tech Savvies · Group 91</p>
+      <h2 class="section-title">Seven students. One stubborn question: <em>"why is hygiene the part nobody designs for?"</em></h2>
+    </div>
+
+    <div class="team-grid">
+      <div class="member"><p class="member-name">Harshith Nalla</p><p class="member-roll">se24uecm033</p></div>
+      <div class="member"><p class="member-name">Anishk K</p><p class="member-roll">se24ucacm060</p></div>
+      <div class="member"><p class="member-name">Jishnu M</p><p class="member-roll">se24uvls021</p></div>
+      <div class="member"><p class="member-name">Charan K</p><p class="member-roll">se24uece090</p></div>
+      <div class="member"><p class="member-name">Shreeman</p><p class="member-roll">sc24ucom023</p></div>
+      <div class="member"><p class="member-name">Sidharth</p><p class="member-roll">sc24ucom003</p></div>
+      <div class="member"><p class="member-name">Venkat</p><p class="member-roll">se24ucam015</p></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  FOOTER  ───────────────────────── -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="19" y="2" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="2" y="19" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="19" y="19" width="3" height="3" fill="currentColor"/>
+            <rect x="25" y="19" width="3" height="3" fill="currentColor"/>
+            <rect x="19" y="25" width="3" height="3" fill="currentColor"/>
+            <rect x="25" y="25" width="3" height="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>ReCover</span>
+      </div>
+      <p class="footer-desc">
+        A QR-guided hygiene companion for the temporarily injured. Built as a Design Thinking project at our university — open to becoming something more.
+      </p>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <h4>The Idea</h4>
+        <a href="#problem">The problem</a>
+        <a href="#how">How it works</a>
+        <a href="#scan">Scan library</a>
+      </div>
+      <div>
+        <h4>Use It</h4>
+        <a href="#voice">Voice guide</a>
+        <a href="#emergency">Emergency</a>
+        <a href="#research">Research</a>
+      </div>
+      <div>
+        <h4>About</h4>
+        <a href="#team">The team</a>
+        <a href="#top">Top of page</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Team Tech Savvies (91)</p>
+      <p>Designed in Hyderabad · For everyone in temporary recovery</p>
+    </div>
+  </footer>
+
+  <!-- ─────────────────────────  MODAL  ───────────────────────── -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="qrcode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
