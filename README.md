@@ -26,56 +26,6 @@ a bundled copy of Kazuhiko Arase's qrcode-generator (MIT-licensed,
 included as `qrcode.js`). QR codes are rendered as inline SVG for
 maximum crispness at any size — no images, no canvas, no network.
 
-Each QR encodes the **live URL** of the page plus a hash route, e.g.
-`https://your-site.com/#guide/hip-fracture`.
-
-When someone scans it with their phone camera:
-1. The phone opens that URL in a browser.
-2. The page loads.
-3. The hash router (`handleHash` in `script.js`) detects `#guide/hip-fracture`.
-4. The matching tutorial modal opens automatically — with steps, safety tips,
-   voice guidance, and a one-tap call to 108 (ambulance).
-
-This means **the QR codes will only work fully once the site is published online**.
-If you open `index.html` locally with `file://`, the QR codes will encode a
-`file://` URL which most phones can't open.
-
-## Publishing the site (free, no signup for some)
-
-### Option A · GitHub Pages (recommended)
-
-1. Create a new GitHub repo (e.g. `recover-site`).
-2. Upload all 5 files.
-3. Settings → Pages → Source: `main` branch, `/root` folder → Save.
-4. Your site is live at `https://<your-username>.github.io/recover-site/`.
-5. Refresh the page once — the QR codes regenerate using the live URL.
-
-### Option B · Netlify Drop (zero signup, fastest)
-
-1. Go to https://app.netlify.com/drop
-2. Drag the entire `recovery-site` folder into the page.
-3. You get a live URL in ~10 seconds (e.g. `https://random-name.netlify.app`).
-
-### Option C · Vercel
-
-1. Push to GitHub.
-2. Import the repo at https://vercel.com.
-3. Deploy with default settings.
-
-### Option D · Any static host
-
-Upload the 5 files to any web server (cPanel, AWS S3, Cloudflare Pages,
-Firebase Hosting, etc.). No build step needed.
-
-## Testing locally (with working QR codes)
-
-Static `file://` paths break QR scanning. Run a tiny local server instead:
-
-```bash
-# Python (most computers already have this)
-python3 -m http.server 8000
-# then open http://localhost:8000 in your browser
-```
 
 QR codes scanned with a phone on the **same Wi-Fi network** can be made to
 work by replacing `localhost` with your computer's local IP
@@ -97,19 +47,6 @@ directly:
 - **102** — Pregnancy & Child Helpline (India)
 - **14416** — Tele-MANAS (Mental Health, India)
 - **14567** — Elder-Line (Senior citizens, India)
-
-Change these in `index.html` (search for `tel:`) if deploying outside India.
-
-## Customization quick-reference
-
-| Want to change... | Edit |
-|--|--|
-| Tutorial content for an injury | `script.js` → `GUIDES` object |
-| Which QR cards appear on the page | `script.js` → `QR_CARDS` array |
-| Colors | `styles.css` → `:root` CSS variables |
-| Fonts | `index.html` → Google Fonts link + `:root` font variables |
-| Team member names | `index.html` → `.team-grid` block |
-| Emergency numbers | `index.html` → `.emergency-grid` block |
 
 ## Credits
 
